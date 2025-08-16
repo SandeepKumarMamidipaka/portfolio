@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mamidipaka SandeepKumar | Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      scroll-behavior: smooth;
+      background-color: #000;
+      color: #fff;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Header styles */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #374151;
+      transition: all 0.3s ease;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: between;
+      height: 4rem;
+    }
+
+    .nav-logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #14b8a6;
+      text-decoration: none;
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      margin-left: auto;
+    }
+
+    .nav-link {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 0.5rem 1rem;
+      border-radius: 0.375rem;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .nav-link:hover {
+      color: #14b8a6;
+    }
+
+    .nav-link.active {
+      color: #14b8a6;
+    }
+
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      bottom: -0.25rem;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 50%;
+      height: 2px;
+      background-color: #14b8a6;
+    }
+
+    /* Hamburger menu */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      padding: 0.5rem;
+      gap: 0.25rem;
+      margin-left: auto;
+    }
+
+    .hamburger-line {
+      width: 25px;
+      height: 3px;
+      background-color: #fff;
+      transition: all 0.3s ease;
+      border-radius: 2px;
+    }
+
+    .hamburger.active .hamburger-line:nth-child(1) {
+      transform: rotate(45deg) translate(6px, 6px);
+    }
+
+    .hamburger.active .hamburger-line:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.active .hamburger-line:nth-child(3) {
+      transform: rotate(-45deg) translate(6px, -6px);
+    }
+
+    /* Mobile menu */
+    .mobile-menu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: rgba(0, 0, 0, 0.98);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid #374151;
+      transform: translateY(-100%);
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .mobile-menu.active {
+      transform: translateY(0);
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .mobile-menu-list {
+      display: flex;
+      flex-direction: column;
+      padding: 1rem;
+    }
+
+    .mobile-menu-item {
+      padding: 0.75rem 1rem;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      border-radius: 0.375rem;
+      transition: all 0.3s ease;
+    }
+
+    .mobile-menu-item:hover {
+      background-color: #1f2937;
+      color: #14b8a6;
+    }
+
+    /* Social icon circle hover effect */
+    .social-icon:hover {
+      background-color: #14b8a6;
+      color: #000;
+      transition: 0.3s;
+    }
+
+    /* Mobile responsive */
+    @media (max-width: 768px) {
+      .nav-menu {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .nav-container {
+        justify-content: space-between;
+      }
+    }
+
+    /* About section */
+    .about-section {
+      max-width: 1000px;
+      margin: auto;
+      padding: 40px 20px;
+    }
+
+    .about-section h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      border-bottom: 2px solid rgb(62, 172, 157);
+      display: inline-block;
+      padding-bottom: 5px;
+    }
+
+    .about-text {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      margin-top: 20px;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 40px;
+      margin-top: 40px;
+    }
+
+    .about-column h2 {
+      font-size: 1.4rem;
+      margin-bottom: 8px;
+      border-bottom: 2px solid rgb(62, 172, 157);
+      display: inline-block;
+      padding-bottom: 3px;
+    }
+
+    .about-column p {
+      margin: 5px 0;
+      font-size: 1rem;
+    }
+
+    .project-one-botton {
+      margin: 10px;
+      border-radius: 20px;
+    }
+
+    /* Contact Section */
+    .contact-section {
+      background-color: #000;
+      color: #fff;
+      text-align: center;
+      padding: 80px 20px;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .section-title::after {
+      content: "";
+      display: block;
+      width: 80px;
+      height: 2px;
+      background-color: #fff;
+      margin: 8px auto;
+    }
+
+    .contact-text {
+      color: #ccc;
+      font-size: 1.1rem;
+      margin: 20px auto 40px;
+      max-width: 500px;
+    }
+
+    .contact-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .contact-btn {
+      display: inline-block;
+      padding: 12px 30px;
+      border: 1px solid #fff;
+      border-radius: 30px;
+      color: #fff;
+      font-weight: bold;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .contact-btn:hover {
+      background-color: #fff;
+      color: #000;
+    }
+  </style>
+</head>
+<body class="min-h-screen">
+  <!-- Improved Navbar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="#" class="nav-logo">Sandeep Kumar</a>
+      
+      <!-- Desktop Menu -->
+      <div class="nav-menu">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#achievements" class="nav-link">Achievements</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </div>
+
+      <!-- Hamburger Menu -->
+      <div class="hamburger" id="hamburger">
+        <div class="hamburger-line"></div>
+        <div class="hamburger-line"></div>
+        <div class="hamburger-line"></div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div class="mobile-menu" id="mobile-menu">
+        <div class="mobile-menu-list">
+          <a href="#about" class="mobile-menu-item">About</a>
+          <a href="#experience" class="mobile-menu-item">Experience</a>
+          <a href="#projects" class="mobile-menu-item">Projects</a>
+          <a href="#skills" class="mobile-menu-item">Skills</a>
+          <a href="#achievements" class="mobile-menu-item">Achievements</a>
+          <a href="#contact" class="mobile-menu-item">Contact</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+  
+
+  <!-- Hero Section -->
+  <section class="flex flex-col md:flex-row items-center justify-center min-h-screen max-w-7xl mx-auto p-6 md:p-16 pt-24 md:pt-32 gap-12">
+    <!-- Text left -->
+    <div class="flex flex-col flex-1 max-w-xl">
+      <h1 class="text-white text-4xl md:text-5xl font-extrabold leading-tight mb-3">
+        Mamidipaka SandeepKumar<br />
+      </h1>
+      <p class="text-teal-400 text-lg font-semibold mb-4">Full Stack Developer</p>
+      <p class="text-gray-300 text-base mb-8 max-w-md">
+        Building digital solutions with Java with Spring Boot
+      </p>
+      <!-- Social Icons -->
+      <div class="flex space-x-5">
+        <a href="https://github.com/SandeepKumarMamidipaka" target="_blank" aria-label="GitHub" class="border border-white rounded-full p-3 social-icon inline-flex items-center justify-center hover:text-black">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" class="w-6 h-6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2C6.48 2 2 6.48 2 12c0 4.41 2.86 8.15 6.84 9.49.5.09.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.6-3.37-1.34-3.37-1.34-.45-1.13-1.11-1.43-1.11-1.43-.91-.62.07-.61.07-.61 1.01.07 1.54 1.03 1.54 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.1.39-2 1.03-2.7-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.55 9.55 0 0112 6.85c.85.004 1.7.12 2.5.35 1.9-1.3 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.6 1.03 2.7 0 3.85-2.34 4.7-4.57 4.95.36.31.69.92.69 1.86 0 1.34-.01 2.42-.01 2.75 0 .27.18.59.69.49A10.012 10.012 0 0022 12c0-5.52-4.48-10-10-10z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/in/sandeepkumar-mamidipaka-803236216/" target="_blank" aria-label="LinkedIn" class="border border-white rounded-full p-3 social-icon inline-flex items-center justify-center hover:text-black">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" class="w-6 h-6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16 8a6 6 0 016 6v6h-4v-6a2 2 0 00-4 0v6h-4v-6a6 6 0 016-6zM2 9h4v12H2z"/></svg>
+        </a>
+        <a href="https://leetcode.com/u/sandeepcode180/" 
+            aria-label="LeetCode" 
+            class="border border-white rounded-full p-3 social-icon inline-flex items-center justify-center hover:text-black hover:bg-blue">
+                <svg xmlns="http://www.w3.org/2000/svg" 
+                viewBox="0 0 24 24" 
+                width="24" height="24" 
+                fill="white"> <!-- set icon color to white -->
+                <path d="M22,14.355c0-0.742-0.564-1.346-1.26-1.346H10.676c-0.696,0-1.26,0.604-1.26,1.346s0.563,1.346,1.26,1.346H20.74C21.436,15.702,22,15.098,22,14.355z"></path>
+                <path d="M3.482,18.187l4.313,4.361C8.768,23.527,10.113,24,11.598,24c1.485,0,2.83-0.512,3.805-1.494l2.588-2.637c0.51-0.514,0.492-1.365-0.039-1.9c-0.531-0.535-1.375-0.553-1.884-0.039l-2.676,2.607c-0.462,0.467-1.102,0.662-1.809,0.662s-1.346-0.195-1.81-0.662l-4.298-4.363c-0.463-0.467-0.696-1.15-0.696-1.863c0-0.713,0.233-1.357,0.696-1.824l4.285-4.38c0.463-0.467,1.116-0.645,1.822-0.645s1.346,0.195,1.809,0.662l2.676,2.606c0.51,0.515,1.354,0.497,1.885-0.038c0.531-0.536,0.549-1.387,0.039-1.901l-2.588-2.636c-0.649-0.646-1.471-1.116-2.392-1.33l-0.034-0.007l2.447-2.503c0.512-0.514,0.494-1.366-0.037-1.901c-0.531-0.535-1.376-0.552-1.887-0.038L3.482,10.476C2.509,11.458,2,12.813,2,14.311C2,15.809,2.509,17.207,3.482,18.187z"></path>
+            </svg>
+        </a>
+     
+        <a href="https://www.codechef.com/users/sandeep1188" target="_blank" aria-label="CodeChef" class="border border-white rounded-full p-3 social-icon inline-flex items-center justify-center hover:text-black">
+          <svg xmlns="" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" class="w-6 h-6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m9-9H3"/></svg>
+        </a>
+        <!-- <a href="https://www.codechef.com/users/sandeep1188" target="_blank" 
+        aria-label="CodeChef" 
+        class="border border-white rounded-full p-3 social-icon inline-flex items-center justify-center hover:bg-white hover:text-black transition-colors duration-200">
+            <svg xmlns="http://www.w3.org/2000/svg" 
+                width="24" height="24" 
+                fill="white" 
+                id="codechef" 
+                viewBox="0 0 600 600">
+                <path d="M256.078 343.12C228.687 327.649 206.416 291.741 196.398 263.216L191.847 248.946C188.865 238.671 178.017 221.94 184.603 212.428C188.345 207.023 191.008 208.47 191.254 199.982C184.854 198.711 169.252 198.746 162.769 200.073L156.071 201.241C146.3 203.064 138.732 200.647 136.588 189.564L136.229 187.213C134.661 165.642 162.728 146.209 179.863 135.488L234.142 104.242L251.822 91.8305C260.218 85.4786 266.908 79.3098 277.887 78.5654C285.733 78.5965 291.344 82.5986 297.744 86.6034L360.651 122.748C371.133 128.333 384.562 137.578 388.127 149.679C390.87 158.989 385.704 162.828 381.712 170.152C377.226 178.383 371.95 198.253 379.792 206.032C385.582 211.776 386.847 223.285 385.838 230.902C385.209 235.655 382.485 240.153 380.85 244.632L374.767 262.485C358.065 308.446 312.472 375.215 256.078 343.12Z" transform="scale(1.6)"></path>
+            </svg>
+        </a> -->
+      </div>
+    </div>
+
+    <!-- Profile Image right -->
+    <div class="flex justify-center md:justify-end flex-1">
+      <div class="rounded-full border-4 border-gray-700 shadow-lg overflow-hidden w-64 h-64 md:w-80 md:h-80">
+        <img
+          src="./photos/sandeep photo.jpg"
+          alt="Portrait of Mamidipaka SandeepKumar, smiling young developer"
+          class="w-full h-full object-cover"
+        />
+      </div>
+    </div>
+  </section>
+
+  <div>
+    <!-- About -->
+    <section id="about" class="about-section">
+      <h1>About Me</h1>
+      <p class="about-text">
+        Motivated software developer with experience in Java with SpringBoot. Strong foundation in Data Structures, Algorithms, and Object-Oriented Programming. Skilled in web development and familiar with cloud technologies and database management.
+      </p>
+      <p class="about-text">
+        Committed to writing clean, efficient code and passionate about problem-solving. Eager to contribute to innovative software projects and collaborate in a dynamic team environment.
+      </p>
+
+      <div class="about-grid">
+        <div class="about-column">
+          <h2>Education</h2>
+          <p><strong>Aditya Engineering College, Surampalam, AP</strong></p>
+          <p>Bachelor of Technology in Electrical and Electronics Engineering - 7.36 CGPA</p>
+          <p>June 2020 – May 2024</p>
+        </div>
+        <div class="about-column">
+          <h2>Location</h2>
+          <p>Vizianagaram, Andhra Pradesh, India</p>
+          <h2>Contact</h2>
+          <p>+91 9182169838</p>
+          <p>sandeepkumarmamidipaka11@gmail.com</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Other sections for Experience, Projects, Skills, Contact -->
+  <main class="max-w-7xl mx-auto mt-20 px-6 pb-20 text-white">
+    <section id="experience" class="mb-20">
+      <h2 class="text-4xl font-bold mb-6 border-b-4 border-teal-400 inline-block pb-1">Experience</h2>
+      
+      <article>
+        <h3 class="text-2xl font-semibold">Trainee at CVCORP</h3>
+        <p class="italic text-teal-300 mb-2">Jun 2024 - present</p>
+        <p class="text-gray-300 max-w-xl">Assisted in building internal tools with Java and Spring Boot. Gained valuable experience in backend development and database management.</p>
+      </article>
+    </section>
+
+    <section id="projects" class="mb-20">
+      <h2 class="text-4xl font-bold mb-6 border-b-4 border-teal-400 inline-block pb-1">Projects</h2>
+      <div class="grid md:grid-cols-2 gap-10">
+        <div class="bg-gray-900 p-6 rounded-lg shadow-md hover:shadow-teal-400 transition">
+          <h3 class="text-2xl font-semibold mb-2" id="projects-line">Project One - BookNTrip</h3>
+          <ul class="text-gray-300 mb-3 list-none">
+            <li>• Designed and developed a full-stack travel booking web application using Spring Boot and MySQL.</li>
+            <li>• Implemented user authentication with registration and login pages, validating credentials through Spring Boot logic.</li>
+            <li>• Created a homepage displaying famous tourist places across India with images and brief descriptions.</li>
+            <li>• Developed a detail page for each place with extended information and a "Book Hotel" feature.</li>
+            <li>• Built a hotel booking module linked to specific places using relational database design.</li>
+          </ul>
+          <button class="project-one-botton"><a href="https://github.com/SandeepKumarMamidipaka/Tourister_mini_Application" class="text-teal-400 hover:underline">View on GitHub</a></button>
+        </div>
+        <div class="bg-gray-900 p-6 rounded-lg shadow-md hover:shadow-teal-400 transition">
+          <h3 class="text-2xl font-semibold mb-2">Project Two - Personal Portfolio Website</h3>
+          <ol class="text-gray-300 mb-3 list-none">
+            <li>• Designed and developed a fully responsive personal portfolio website using HTML5 and CSS3 to showcase projects, skills, and achievements.</li>
+            <li>• Implemented a clean, modern UI with intuitive navigation for an enhanced user experience across desktop and mobile devices.</li>
+            <li>• Optimized website layout and assets for faster loading and improved accessibility.</li>
+            <li>• Integrated sections for About, Projects, Skills, Contact, and Resume download to create a comprehensive professional profile.</li>
+          </ol>
+          <button class="project-one-botton"><a href="#" class="text-teal-400 hover:underline">View Live</a></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="mb-20">
+      <h2 class="text-4xl font-bold mb-6 border-b-4 border-teal-400 inline-block pb-1">Technical Skills</h2>
+      <ul class="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-xl text-gray-300">       
+        <li class="bg-gray-800 rounded-md py-3 px-4 text-center shadow hover:bg-teal-600 hover:text-black transition">Java</li>
+        <li class="bg-gray-800 rounded-md py-3 px-4 text-center shadow hover:bg-teal-600 hover:text-black transition">Spring Boot</li>
+        <li class="bg-gray-800 rounded-md py-3 px-4 text-center shadow hover:bg-teal-600 hover:text-black transition">Html</li>
+        <li class="bg-gray-800 rounded-md py-3 px-4 text-center shadow hover:bg-teal-600 hover:text-black transition">CSS</li>
+        <li class="bg-gray-800 rounded-md py-3 px-4 text-center shadow hover:bg-teal-600 hover:text-black transition">SQL</li>
+        <li class="bg-gray-800 rounded-md py-3 px-4 text-center shadow hover:bg-teal-600 hover:text-black transition">Git & GitHub</li>
+      </ul>
+    </section>
+
+    <section class="bg-black text-white py-12 px-6">
+      <!-- Section Title -->
+      <div class="mb-10">
+        <h2 class="text-4xl font-bold">Achievements</h2>
+        <div class="w-12 h-1 bg-white mt-2"></div>
+      </div>
+
+      <!-- Cards Container -->
+      <div class="grid md:grid-cols-2 gap-8">
+        <!-- Coding Profiles Card -->
+        <div id="achievements" class="bg-neutral-900 rounded-xl p-8">
+          <h3 class="text-2xl font-semibold mb-4">Coding Profiles</h3>
+          <div class="w-12 h-0.5 bg-white mb-8"></div>
+
+          <div class="grid grid-cols-2 gap-8 text-center">
+            <div>
+              <a href="https://www.codechef.com/users/sandeep1188" ><img class="mx-auto w-12 h-12 mb-3 flex" src="./photos/codechef.png" alt="codechef">
+              </a>
+              <p>100+ Problems Solved</p>
+            </div>
+            <div>
+              <a href="https://leetcode.com/u/sandeepcode180/" ><img class="mx-auto w-12 h-12 mb-3 flex" src="./photos/leetcode.png" alt="LC">
+              </a>
+              <p>250+ Problems Solved</p>
+            </div>
+            <div>
+              <img class="mx-auto w-12 h-12 mb-3 flex" src="./photos/GeeksforGeeks_idFKvyQOZ__1.png" alt="HR">
+              <p>100+ Problems Solved</p>
+            </div>
+            <div>
+              <a href="https://www.hackerrank.com/profile/sandeepkumarmam1" ><img class="mx-auto w-12 h-12 mb-3 flex" src="./photos/hackerrank_logo.png" alt="LC">
+              </a>
+              <p>5 Stars in Java</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Certifications Card -->
+        <div class="bg-neutral-900 rounded-xl p-8">
+          <h3 class="text-2xl font-semibold mb-4">Certifications</h3>
+          <div class="w-12 h-0.5 bg-white mb-8"></div>
+
+          <div class="grid grid-cols-1 gap-4">
+            <div class="bg-neutral-800 rounded-lg py-4 px-6 text-center font-semibold">
+              IT Specialist Certified Python
+            </div>
+            <div class="bg-neutral-800 rounded-lg py-4 px-6 text-center font-semibold">
+              Java Certification
+            </div>
+            <div class="bg-neutral-800 rounded-lg py-4 px-6 text-center font-semibold">
+              TCS ION Career Edge – Young Professional
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Get In Touch Section -->
+  <section id="contact" class="contact-section">
+    <div class="container">
+      <h2 class="section-title">Get In Touch</h2>
+      <p class="contact-text">
+        Feel free to reach out for collaborations or just to say hello!
+      </p>
+      <div class="contact-buttons">
+        <a href="mailto:sandeepkumarmamidipaka11@gmail.com" class="contact-btn">Email Me</a>
+        <a href="https://www.linkedin.com/in/sandeepkumar-mamidipaka-803236216/" target="_blank" class="contact-btn">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="w-full bg-black border-t border-gray-800 text-gray-500 p-6 text-center text-sm select-none">
+    © 2025 Mamidipaka SandeepKumar. All rights reserved.
+  </footer>
+
+  <script>
+    // Navigation functionality
+    const hamburger = document.getElementById("hamburger");
+    const mobileMenu = document.getElementById("mobile-menu");
+    const navLinks = document.querySelectorAll('.nav-link, .mobile-menu-item');
+
+    // Toggle mobile menu
+    hamburger.addEventListener("click", () => {
+      hamburger.classList.toggle("active");
+      mobileMenu.classList.toggle("active");
+    });
+
+    // Close mobile menu when clicking on a link
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove("active");
+        mobileMenu.classList.remove("active");
+      });
+    });
+
+    // Active navigation highlighting
+    function setActiveNav() {
+      const sections = document.querySelectorAll('section[id]');
+      const navLinks = document.querySelectorAll('.nav-link');
+      
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        const sectionHeight = section.clientHeight;
+        if (scrollY >= (sectionTop - 200)) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href').substring(1) === current) {
+          link.classList.add('active');
+        }
+      });
+    }
+
+    // Update active nav on scroll
+    window.addEventListener('scroll', setActiveNav);
+    
+    // Set initial active nav
+    setActiveNav();
+
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>

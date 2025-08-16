@@ -1,0 +1,261 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    color: white;
+    background-color: #000;
+    scroll-behavior: smooth;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #111;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #14b8a6;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #0d9488;
+}
+
+/* Navigation */
+.nav-link {
+    @apply text-white hover:text-teal-400 px-3 py-2 text-sm font-medium transition-colors duration-300 relative;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: #14b8a6;
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+.mobile-nav-link {
+    @apply text-white hover:text-teal-400 block px-3 py-2 text-base font-medium transition-colors duration-300;
+}
+
+/* Buttons */
+.cta-button {
+    @apply relative px-8 py-4 text-lg font-semibold rounded-lg transition-all duration-300 overflow-hidden group;
+}
+
+.cta-button.primary {
+    @apply bg-teal-400 text-black hover:bg-teal-500 shadow-lg hover:shadow-teal-400/25;
+}
+
+.cta-button.secondary {
+    @apply bg-transparent text-teal-400 border-2 border-teal-400 hover:bg-teal-400 hover:text-black;
+}
+
+.cta-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+}
+
+.cta-button:hover::before {
+    left: 100%;
+}
+
+/* Social Icons */
+.social-icon {
+    @apply w-12 h-12 border-2 border-gray-600 rounded-full flex items-center justify-center text-gray-300 hover:text-black hover:bg-teal-400 hover:border-teal-400 transition-all duration-300 hover:scale-110;
+}
+
+/* Cards */
+.info-card,
+.stat-card,
+.experience-card,
+.project-card,
+.achievement-card {
+    @apply bg-gray-900/80 backdrop-blur-sm rounded-xl p-6 hover:bg-gray-900/90 transition-all duration-300 hover:scale-105 border border-gray-800 hover:border-teal-400/50;
+}
+
+.skill-card {
+    @apply bg-gray-800 hover:bg-teal-400 hover:text-black text-center py-6 px-4 rounded-lg font-semibold transition-all duration-300 hover:scale-110 hover:shadow-lg hover:shadow-teal-400/25 border border-gray-700 hover:border-teal-400;
+}
+
+/* Project Cards */
+.project-card {
+    @apply bg-gray-900 rounded-xl overflow-hidden hover:scale-105 transition-all duration-500 border border-gray-800 hover:border-teal-400/50 hover:shadow-xl hover:shadow-teal-400/10;
+}
+
+.project-image {
+    @apply relative overflow-hidden;
+}
+
+.project-link {
+    @apply inline-flex items-center space-x-2 text-teal-400 hover:text-teal-300 font-medium transition-colors duration-300;
+}
+
+.tech-tag {
+    @apply bg-gray-800 text-teal-400 px-3 py-1 rounded-full text-sm font-medium border border-teal-400/30;
+}
+
+/* Contact */
+.contact-button {
+    @apply inline-flex items-center space-x-3 bg-teal-400 text-black px-8 py-4 rounded-lg font-semibold hover:bg-teal-500 transition-all duration-300 hover:scale-105 shadow-lg hover:shadow-teal-400/25;
+}
+
+.contact-button.secondary {
+    @apply bg-transparent text-teal-400 border-2 border-teal-400 hover:bg-teal-400 hover:text-black;
+}
+
+/* Certifications */
+.certification-item {
+    @apply flex items-center space-x-4 p-4 bg-gray-800 rounded-lg hover:bg-gray-700 transition-colors duration-300;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeInRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+@keyframes glow {
+    0%, 100% {
+        text-shadow: 0 0 20px #14b8a6, 0 0 30px #14b8a6, 0 0 40px #14b8a6;
+    }
+    50% {
+        text-shadow: 0 0 10px #14b8a6, 0 0 20px #14b8a6, 0 0 30px #14b8a6;
+    }
+}
+
+.fade-in-up {
+    animation: fadeInUp 1s ease-out forwards;
+}
+
+.fade-in-left {
+    animation: fadeInLeft 1s ease-out forwards;
+}
+
+.fade-in-right {
+    animation: fadeInRight 1s ease-out forwards;
+}
+
+.floating {
+    animation: floating 6s ease-in-out infinite;
+}
+
+.glow-text {
+    animation: glow 2s ease-in-out infinite;
+}
+
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+.delay-600 { animation-delay: 600ms; }
+.delay-700 { animation-delay: 700ms; }
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .cta-button {
+        @apply px-6 py-3 text-base;
+    }
+    
+    .social-icon {
+        @apply w-10 h-10;
+    }
+    
+    h1 {
+        @apply text-3xl;
+    }
+    
+    .stat-card {
+        @apply text-center;
+    }
+}
+
+@media (max-width: 640px) {
+    .grid-cols-2 {
+        @apply grid-cols-1;
+    }
+    
+    .skill-card {
+        @apply text-sm;
+    }
+}
+
+/* Laptop specific optimizations */
+@media (min-width: 1366px) and (max-width: 1920px) {
+    .max-w-7xl {
+        @apply max-w-6xl;
+    }
+}
+
+/* Large laptop screens */
+@media (min-width: 1440px) {
+    .text-4xl {
+        @apply text-5xl;
+    }
+    
+    .text-5xl {
+        @apply text-6xl;
+    }
+}

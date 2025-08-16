@@ -1,0 +1,106 @@
+
+/* about section */
+body {
+    background-color: #000;
+    color: white;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.about-section {
+    max-width: 1000px;
+    margin: auto;
+    padding: 40px 20px;
+}
+
+.about-section h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    border-bottom: 2px solid rgb(62, 172, 157);
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+.about-text {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-top: 20px;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    margin-top: 40px;
+}
+
+.about-column h2 {
+    font-size: 1.4rem;
+    margin-bottom   : 8px;
+    border-bottom: 2px solid rgb(62, 172, 157);
+    display: inline-block;
+    padding-bottom: 3px;
+}
+
+.about-column p {
+    margin: 5px 0;
+    font-size: 1rem;
+}
+.project-one-botton{
+    margin: 10px;
+    border-radius: 20px;
+    /* background-color: rgb(58, 165, 42); */
+}
+/* Contact Section */
+.contact-section {
+    background-color: #000;
+    color: #fff;
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.section-title::after {
+    content: "";
+    display: block;
+    width: 80px;
+    height: 2px;
+    background-color: #fff;
+    margin: 8px auto;
+}
+
+.contact-text {
+    color: #ccc;
+    font-size: 1.1rem;
+    margin: 20px auto 40px;
+    max-width: 500px;
+}
+
+.contact-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.contact-btn {
+    display: inline-block;
+    padding: 12px 30px;
+    border: 1px solid #fff;
+    border-radius: 30px;
+    color: #fff;
+    font-weight: bold;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.contact-btn:hover {
+    background-color: #fff;
+    color: #000;
+}
